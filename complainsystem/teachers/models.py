@@ -1,6 +1,7 @@
 from django.db import models
 import datetime
 # Create your models here.
+
 class Teacher(models.Model):
     teacher_id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=100)
@@ -24,20 +25,20 @@ class Complaints(models.Model):
     submitted_at = models.DateTimeField(auto_now_add=True)
 
     assigned_slot = models.ForeignKey(Slot,on_delete=models.CASCADE)
-    admin_id = models.ForeignKey(Admin,on_delete=models.CASCADE)
+    teacher_id = models.ForeignKey(Teacher,on_delete=models.CASCADE)
 
     def __str__(self):
-        return self complaint_id
+        return self.complain_id
 
 class Slot(models.Model):
     slot_id = models.AutoField(primary_key=True)
-    slot_date = models.DateField(defauult=datetime.date.today)
+    slot_date = models.DateField(default=datetime.date.today)
     start_time = models.TimeField()
     end_time = models.TimeField()
     capacity = models.IntegerField()
-     status = models.CharField(max_length=100,default='Pending')
+    status = models.CharField(max_length=100,default='Pending')
 
 
     def __str__(self):
-        return self.slot.id
+        return self.slot_id
 
