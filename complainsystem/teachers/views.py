@@ -3,7 +3,9 @@ from django.shortcuts import render
 from django.http import HttpResponse
 
 # Create your views here.
-from django.http import HttpResponse
+from . forms import ComplaintForm
+
+
 
 def hello(request):
     return HttpResponse("Hello, World!")
@@ -11,3 +13,17 @@ def hello(request):
 # added by Akshara to check the flow is workings
 def hello(request):
     return HttpResponse("Hello from teachers app")
+
+def create_complaint(request):
+
+    if request.method == "POST" :
+
+        form = ComplaintForm(request.POST)
+
+        if form.is_valid() :
+            form.save()
+            return HttpResponse("Complaint filed successfully!")
+
+    else :
+        form = ComplaintForm()
+        return HttpResponse("Invalid fields")

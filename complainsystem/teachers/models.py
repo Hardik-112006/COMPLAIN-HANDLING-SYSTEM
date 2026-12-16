@@ -51,18 +51,8 @@ class Complaints(models.Model):
     status = models.CharField(max_length=100, default='Pending')
     submitted_at = models.DateTimeField(auto_now_add=True)
 
-<<<<<<< HEAD
     assigned_slot = models.ForeignKey(Slot, on_delete=models.CASCADE)
     teacher_id = models.ForeignKey(Teacher, on_delete=models.CASCADE)
 
     def __str__(self):
         return (self.complain_id)
-=======
-    assigned_slot = models.ForeignKey(Slot,on_delete=models.CASCADE)
-    teacher_id = models.ForeignKey(Teacher,on_delete=models.CASCADE)
-
-    def __str__(self):
-        return self.complain_id
-
-
->>>>>>> 9b85b4ea14e547d1e9ab0d599cd1b20e9a700cc2
