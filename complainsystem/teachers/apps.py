@@ -1,5 +1,5 @@
-from django.apps import AppConfig
+ # from django.apps import AppConfig
 
 
-class AdminConfig(AppConfig):
-    name = 'admin'
+ # class AdminConfig(AppConfig):
+  #  name = 'teachers'
