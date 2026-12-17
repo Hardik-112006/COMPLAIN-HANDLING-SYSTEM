@@ -7,8 +7,7 @@ from . forms import ComplaintForm
 
 
 
-def hello(request):
-    return HttpResponse("Hello, World!")
+
 
 # added by Akshara to check the flow is workings
 def hello(request):
@@ -24,6 +23,10 @@ def create_complaint(request):
             form.save()
             return HttpResponse("Complaint filed successfully!")
 
+        else :
+        
+            return HttpResponse("Invalid fields")
+
     else :
         form = ComplaintForm()
-        return HttpResponse("Invalid fields")
+        return HttpResponse("Get request received")
