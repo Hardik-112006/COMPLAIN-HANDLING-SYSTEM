@@ -2,6 +2,9 @@ from django.shortcuts import render
 
 from django.http import HttpResponse
 
+# we have imported this so that we can use csrf_exempt decorator 
+from django.views.decorators.csrf import csrf_exempt
+
 # Create your views here.
 from . forms import ComplaintForm
 
