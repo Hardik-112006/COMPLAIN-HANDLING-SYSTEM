@@ -3,7 +3,9 @@ from django import forms
 
 from . models import Complaints
 
-class ComplaintForm(forms.Form):
+# inherits forms.ModelForm not forms.Form 
+# the reason is forms>ModelForm has save() method which is use to save form in database
+class ComplaintForm(forms.ModelForm):
 
     class Meta:
 

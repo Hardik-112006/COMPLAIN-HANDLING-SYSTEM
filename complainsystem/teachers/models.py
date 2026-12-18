@@ -25,18 +25,6 @@ class Slot(models.Model):
     def __str__(self):
         return (self.slot_id)
 
-
-
-class Slot(models.Model):
-    slot_id = models.AutoField(primary_key=True)
-    slot_date = models.DateField(default=datetime.date.today)
-    start_time = models.TimeField()
-    end_time = models.TimeField()
-    capacity = models.IntegerField()
-    status = models.CharField(max_length=100,default='Pending')
-
-    def __str__(self):
-        return self.slot_id
     
 #  Teacher and Slot models should come first as Complaints model is using these as a Foreign key
 class Complaints(models.Model):
@@ -50,6 +38,7 @@ class Complaints(models.Model):
     priority = models.CharField(max_length=100)
     status = models.CharField(max_length=100, default='Pending')
     submitted_at = models.DateTimeField(auto_now_add=True)
+
 
     assigned_slot = models.ForeignKey(Slot, on_delete=models.CASCADE)
     teacher_id = models.ForeignKey(Teacher, on_delete=models.CASCADE)
