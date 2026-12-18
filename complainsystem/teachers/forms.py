@@ -3,7 +3,7 @@ from django import forms
 
 from . models import Complaints
 
-class ComplaintForm(forms.Form):
+class ComplaintForm(forms.ModelForm):
 
     class Meta:
 

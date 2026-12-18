@@ -10,20 +10,10 @@ class Teacher(models.Model):
     password = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
-        return (self.teacher_id)
-
-
-class Slot(models.Model):
-    slot_id = models.AutoField(primary_key=True)
-    slot_date = models.DateField(default=datetime.date.today)
-    start_time = models.TimeField()
-    end_time = models.TimeField()
-    capacity = models.IntegerField()
-    status = models.CharField(max_length=100, default='Pending')
+    objects = models.Manager()
 
     def __str__(self):
-        return (self.slot_id)
+        return f"{self.teacher_id} - {self.name}"
 
 
 
@@ -35,8 +25,10 @@ class Slot(models.Model):
     capacity = models.IntegerField()
     status = models.CharField(max_length=100,default='Pending')
 
+    objects = models.Manager()
+
     def __str__(self):
-        return self.slot_id
+        return f"Slot {self.slot_id} ({self.slot_date} {self.start_time}-{self.end_time})"
     
 #  Teacher and Slot models should come first as Complaints model is using these as a Foreign key
 class Complaints(models.Model):
@@ -47,12 +39,14 @@ class Complaints(models.Model):
     description = models.TextField()
     category = models.CharField(max_length=100)
     location = models.CharField(max_length=100)
-    priority = models.CharField(max_length=100)
+    priority = models.CharField(max_length=100, default='Normal')
     status = models.CharField(max_length=100, default='Pending')
     submitted_at = models.DateTimeField(auto_now_add=True)
 
-    assigned_slot = models.ForeignKey(Slot, on_delete=models.CASCADE)
-    teacher_id = models.ForeignKey(Teacher, on_delete=models.CASCADE)
+    assigned_slot = models.ForeignKey(Slot, on_delete=models.CASCADE, null=True, blank=True)
+    teacher_id = models.ForeignKey(Teacher, on_delete=models.CASCADE, null=True, blank=True)
+
+    objects = models.Manager()
 
     def __str__(self):
-        return (self.complain_id)
+        return f"{self.complain_id} - {self.title}"

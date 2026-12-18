@@ -6,27 +6,17 @@ from django.http import HttpResponse
 from . forms import ComplaintForm
 
 
-
-
-
 # added by Akshara to check the flow is workings
 def hello(request):
     return HttpResponse("Hello from teachers app")
 
 def create_complaint(request):
-
-    if request.method == "POST" :
-
+    if request.method == "POST":
         form = ComplaintForm(request.POST)
-
-        if form.is_valid() :
+        if form.is_valid():
             form.save()
             return HttpResponse("Complaint filed successfully!")
-
-        else :
-        
-            return HttpResponse("Invalid fields")
-
-    else :
+    else:
         form = ComplaintForm()
-        return HttpResponse("Get request received")
+
+    return render(request, 'teachers/create_complaint.html', {'form': form})
