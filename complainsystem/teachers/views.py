@@ -11,7 +11,7 @@ from . forms import ComplaintForm
 from . models import Complaints
 
 
-# added by Akshara to check the flow is workings
+# added by Akshara to check the flow is working
 def hello(request):
     return HttpResponse("Hello from teachers app")
 

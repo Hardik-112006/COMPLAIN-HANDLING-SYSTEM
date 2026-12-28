@@ -13,4 +13,5 @@ class ComplaintForm(forms.ModelForm):
         # Use the Complaint model for this form.
         model = Complaints
 
+        # these are the fields which will appear to be filled (mandatory) 
         fields = ['complaint_name', 'contact', 'title', 'description', 'category', 'location' ]
