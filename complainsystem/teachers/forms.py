@@ -1,7 +1,9 @@
 # necessary line 
 from django import forms
 
-from . models import Complaints
+from . models import Complaints, Teacher
+
+from django import make_password
 
 # we have used (inherited) forms.ModelForm because it automatically saves the complaint to the database 
 class ComplaintForm(forms.ModelForm):
@@ -15,3 +17,53 @@ class ComplaintForm(forms.ModelForm):
 
         # these are the fields which will appear to be filled (mandatory) 
         fields = ['complaint_name', 'contact', 'title', 'description', 'category', 'location' ]
+
+class SignupForm(forms.Form):
+
+    username = forms.CharField(
+        max_length=100
+    )
+
+    password = forms.CharField(
+        widget=forms.PasswordInput
+    )
+
+    confirm_password = forms.CharField(
+        widget=forms.PasswordInput
+    )
+
+    email = forms.EmailField()
+
+    def clean(self):
+
+        # we have run clean() method of parent class forms.Form
+        # returns dictionary
+        cleaned_data = super().clean()
+
+        password = cleaned_data.get("password")
+
+        confirm_password = cleaned_data.get("confirm_password")
+
+        if password != confirm_password :
+
+            raise forms.ValidationError(
+                "Passwors do not match."
+            )
+
+        return cleaned_data
+
+    def save(self) :
+
+        username = self.cleaned_data["username"]
+
+        password = self.cleaned_data["password"]
+
+        email = self.cleaned_data["email"]
+
+        hashed_password = make_password(password)
+
+        return Teacher.objects.create(
+            name=username,
+            password=hashed_password,
+            email=email,
+        )
