@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 from django.http import HttpResponse
 
@@ -6,7 +6,7 @@ from django.http import HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 
 # Create your views here.
-from . forms import ComplaintForm
+from . forms import ComplaintForm, SignupForm, LoginForm
 
 from . models import Complaints
 
@@ -28,3 +28,33 @@ def create_complaint(request):
     else:
         form = ComplaintForm()
         return render(request, 'teachers/create_complaint.html', {'form': form})
+
+def signup(request):
+
+    if request.method == "POST" :
+        form = SignupForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("login")
+
+        return render(request, 'accounts/signup.html', {'form':form}, status = 200)
+
+    else :
+        form = SignupForm()
+        return render(request, 'accounts/signup.html', {'form':form}, status = 403)
+
+# def login(request):
+
+#     if request.method == "POST" :
+#             form = LoginForm(request.POST)
+#             if form.is_valid():
+#                 form.save()
+#                 return render(request, 'accounts/login.html', {'form':form}, status = 200)
+    
+#             return render(request, 'accounts/login.html', {'form':form}, status = 200)
+    
+#     else :
+#         form = LoginForm()
+#         return render(request, 'accounts/login.html', {'form':form}, status = 403)
+
+
