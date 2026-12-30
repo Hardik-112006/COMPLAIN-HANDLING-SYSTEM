@@ -48,7 +48,8 @@ def login(request):
     if request.method == "POST" :
             form = LoginForm(request.POST)
             if form.is_valid():
-                form.save()
+                # no need to save the form in login as it is already saved
+                # form.save()
                 return redirect("dashboard")
     
             return render(request, 'accounts/login.html', {'form':form}, status = 200)
