@@ -3,7 +3,7 @@ from django import forms
 
 from . models import Complaints, Teacher
 
-from django import make_password
+from django.contrib.auth.hashers import make_password
 
 # we have used (inherited) forms.ModelForm because it automatically saves the complaint to the database 
 class ComplaintForm(forms.ModelForm):
