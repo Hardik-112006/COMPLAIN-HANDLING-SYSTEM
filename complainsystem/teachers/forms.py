@@ -75,7 +75,16 @@ class LoginForm(forms.Form):
     )
 
     password = forms.CharField(
-        max_length=100
-    )
+            widget=forms.PasswordInput
+        )
+
+    # def cleaned(self):
+
+    #     cleaned_data = super().clean()
+
+    #     name = cleaned_data.get("username")
+    #     password = cleaned_data.get("password")
+
+    #     if 
 
     
