@@ -67,3 +67,15 @@ class SignupForm(forms.Form):
             password=hashed_password,
             email=email,
         )
+
+class LoginForm(forms.Form):
+
+    username= forms.CharField(
+        max_length=100
+    )
+
+    password = forms.CharField(
+        max_length=100
+    )
+
+    
