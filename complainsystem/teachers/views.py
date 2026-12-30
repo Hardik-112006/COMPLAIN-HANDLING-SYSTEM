@@ -43,18 +43,18 @@ def signup(request):
         form = SignupForm()
         return render(request, 'accounts/signup.html', {'form':form}, status = 403)
 
-# def login(request):
+def login(request):
 
-#     if request.method == "POST" :
-#             form = LoginForm(request.POST)
-#             if form.is_valid():
-#                 form.save()
-#                 return render(request, 'accounts/login.html', {'form':form}, status = 200)
+    if request.method == "POST" :
+            form = LoginForm(request.POST)
+            if form.is_valid():
+                form.save()
+                return redirect("dashboard")
     
-#             return render(request, 'accounts/login.html', {'form':form}, status = 200)
+            return render(request, 'accounts/login.html', {'form':form}, status = 200)
     
-#     else :
-#         form = LoginForm()
-#         return render(request, 'accounts/login.html', {'form':form}, status = 403)
+    else :
+        form = LoginForm()
+        return render(request, 'accounts/login.html', {'form':form}, status = 403)
 
 
