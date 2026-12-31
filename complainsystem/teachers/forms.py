@@ -78,13 +78,38 @@ class LoginForm(forms.Form):
             widget=forms.PasswordInput
         )
 
-    # def cleaned(self):
+    def cleaned(self):
 
-    #     cleaned_data = super().clean()
+        cleaned_data = super().clean()
 
-    #     name = cleaned_data.get("username")
-    #     password = cleaned_data.get("password")
+        name = cleaned_data.get("username")
+        password = cleaned_data.get("password")
 
-    #     if 
+
+        if name and password :
+
+            try :
+
+                user = Teacher.objects.get(
+                    name=name
+                )
+                stored_password = user.password
+
+            except( Teacher.DoesNotExist):
+
+                raise forms.ValidationError("Invalid Password or Username")
+        if not stored_password or not check_password(
+                password,
+                stored_password
+            ):
+            
+                raise forms.ValidationError(
+                    "Invalid username or password."
+                )
+        return cleaned_data
+
+
+
+                
 
     
