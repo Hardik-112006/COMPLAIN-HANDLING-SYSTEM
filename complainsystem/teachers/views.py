@@ -37,11 +37,11 @@ def signup(request):
             form.save()
             return redirect("login")
 
-        return render(request, 'accounts/signup.html', {'form':form}, status = 200)
+        return render(request, 'teachers/signup.html', {'form':form}, status = 200)
 
     else :
         form = SignupForm()
-        return render(request, 'accounts/signup.html', {'form':form}, status = 403)
+        return render(request, 'teachers/signup.html', {'form':form}, status = 403)
 
 def login(request):
 
@@ -52,10 +52,10 @@ def login(request):
                 # form.save()
                 return redirect("dashboard")
     
-            return render(request, 'accounts/login.html', {'form':form}, status = 200)
+            return render(request, 'teachers/login.html', {'form':form}, status = 200)
     
     else :
         form = LoginForm()
-        return render(request, 'accounts/login.html', {'form':form}, status = 403)
+        return render(request, 'teachers/login.html', {'form':form}, status = 403)
 
 
